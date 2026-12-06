@@ -20,12 +20,18 @@ import {
   TimeRow,
 } from "./AudioPlayer.styles";
 
-export default function AudioPlayer() {
+type AudioPlayerProps = {
+  initialTracks: TrackType[];
+};
+
+export default function AudioPlayer({
+  initialTracks,
+}: AudioPlayerProps) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const fileUrls = useRef<string[]>([]);
 
   const [path, setPath] = useState("");
-  const [tracks, setTracks] = useState<TrackType[]>([]);
+  const [tracks, setTracks] = useState<TrackType[]>(initialTracks);
   const [currentTrack, setCurrentTrack] =
     useState<TrackType | null>(null);
 
