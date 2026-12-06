@@ -144,6 +144,17 @@ export default function AudioPlayer({
     return `${minutes}:${String(seconds).padStart(2, "0")}`;
   }
 
+  const deleteTrack = (index: number) => {
+  if (tracks[index] === currentTrack) {
+    audioRef.current?.pause();
+    setCurrentTrack(null);
+    setCurrentTime(0);
+    setDuration(0);
+  }
+
+  setTracks((prev) => prev.filter((_, i) => i !== index));
+};
+
   return (
     <Container>
       <Player>
@@ -228,6 +239,7 @@ export default function AudioPlayer({
           tracks={tracks}
           currentTrack={currentTrack}
           onSelect={selectTrack}
+          onDelete={deleteTrack}
         />
       </Player>
     </Container>

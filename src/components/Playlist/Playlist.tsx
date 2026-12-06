@@ -3,18 +3,22 @@ import {
   List,
   ListTitle,
   Track,
+  TrackRow,
+  DeleteButton,
 } from "./Playlist.styles";
 
-interface PlaylistProps {
+type PlaylistProps = {
   tracks: TrackType[];
   currentTrack: TrackType | null;
   onSelect: (track: TrackType) => void;
-}
+  onDelete: (index: number) => void;
+};
 
 export default function Playlist({
   tracks,
   currentTrack,
   onSelect,
+  onDelete,
 }: PlaylistProps) {
   return (
     <List>
@@ -25,13 +29,18 @@ export default function Playlist({
       )}
 
       {tracks.map((track, index) => (
-        <Track
-          key={index}
-          $active={track === currentTrack}
-          onClick={() => onSelect(track)}
-        >
-          ♫ {track.name}
-        </Track>
+        <TrackRow key={index}>
+          <Track
+            $active={track === currentTrack}
+            onClick={() => onSelect(track)}
+          >
+            ♫ {track.name}
+          </Track>
+
+          <DeleteButton onClick={() => onDelete(index)}>
+            ×
+          </DeleteButton>
+        </TrackRow>
       ))}
     </List>
   );
