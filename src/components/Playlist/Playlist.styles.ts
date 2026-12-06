@@ -18,6 +18,10 @@ export const Track = styled.button<{ $active: boolean }>`
   margin-bottom: 8px;
   text-align: left;
   overflow-wrap: anywhere;
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 35px;
+  margin: 0;
   background: ${({ $active }) =>
     $active ? "#f5bbd2" : "#fff0f5"};
   color: #ad3868;
@@ -30,21 +34,25 @@ export const Track = styled.button<{ $active: boolean }>`
   }
 `;
 export const TrackRow = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  position: relative;
+  width: 100%;
+  margin-bottom: 8px;
 `;
 
 export const DeleteButton = styled.button`
-  background: #fce1eb;
-  color: #ad3868;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  background: transparent;
   border: none;
-  border-radius: 10px;
-  padding: 10px 15px;
-  font-size: 22px;
+  color: #ad3868;
+  font-size: 18px;
+  padding: 4px;
   cursor: pointer;
 
   &:hover {
-    background: #f2b7ce;
+    color: #7d2047;
   }
 `;
